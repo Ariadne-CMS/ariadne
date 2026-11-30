@@ -36,7 +36,10 @@
 		if ( $this->data->path ?? null ) {
 			unset($ARConfig->cache[$this->data->path]->templates_path);
 		}
-		$ARBeenHere[$arCallFunction][$path]-=1;
+		// The forwarded call can clear the counters with resetloopcheck().
+		if (!empty($ARBeenHere[$arCallFunction][$path])) {
+			$ARBeenHere[$arCallFunction][$path]-=1;
+		}
 	} else {
 		error( sprintf($ARnls["err:shortcutloopexceed"],$data->path, $arCallFunction,$MAXLOOPCOUNT,$this->path) );
 	}
